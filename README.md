@@ -1,6 +1,6 @@
 # Workflows for Hermes Desktop
 
-**Independent community beta · 5.8.2 · MIT**
+**Independent community beta · 5.8.3 · MIT**
 
 Visual workflow builder for Hermes Desktop with local agent selection, scheduling and human approval.
 
