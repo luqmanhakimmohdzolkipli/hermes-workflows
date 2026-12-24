@@ -7,7 +7,7 @@ Visual workflow builder for Hermes Desktop with local agent selection, schedulin
 [Install in Hermes](https://luqmanhakimmohdzolkipli.github.io/hermes-workflows/) · [Releases](https://github.com/luqmanhakimmohdzolkipli/hermes-workflows/releases) · [Report an issue](https://github.com/luqmanhakimmohdzolkipli/hermes-workflows/issues) · [Build from source](BUILD.md)
 
 ```sh
-hermes plugins install luqmanhakimmohdzolkipli/hermes-workflows
+hermes plugins install luqmanhakimmohdzolkipli/hermes-workflows --no-enable
 ```
 
 Review the source and the Hermes prompts before enabling the plugin. Open **Capabilities → Plugins**, enable **Workflows**, then open it from the sidebar. Requires a compatible Hermes Desktop (target: 1.0.8 or later). The preview images use fictional data. This is a direct GitHub install, not an official Hermes endorsement.
