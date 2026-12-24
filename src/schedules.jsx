@@ -206,7 +206,7 @@ export function Dashboard({ store, open, close }) {
         </button>
       </div>
       <small>
-        Desktop schedules need Hermes open and your Mac awake. Independent copies appear under
+        Desktop schedules need Hermes open and your computer awake. Independent copies appear under
         Background. Run now starts the full workflow, not a research-only slot.
       </small>
       {cal ? (

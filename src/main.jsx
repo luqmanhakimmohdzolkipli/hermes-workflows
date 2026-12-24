@@ -1871,7 +1871,7 @@ function Workspace({ store }) {
                               "Tools are enabled. This can perform real actions, including publishing. "}
                           </>
                         )}
-                        Runs without another start prompt while this Mac is awake and Hermes Desktop
+                        Runs without another start prompt while this computer is awake and Hermes Desktop
                         is open.
                       </p>
                     )}

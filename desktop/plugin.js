@@ -1877,6 +1877,15 @@ function prepareFiles(attachments = [], allowTools) {
   }
   return files;
 }
+function stagedUnder(path, root, child) {
+  if (typeof path !== "string" || typeof root !== "string" || !root) return false;
+  if (/^[A-Za-z]:[\\/]/.test(root)) {
+    if (/[\x00-\x1f:]/.test(root.slice(2)) || /(?:^|[\\/])\.{1,2}(?:[\\/]|$)/.test(root)) return false;
+    const base = root.replaceAll("\\", "/").replace(/\/$/, "");
+    return path.replaceAll("\\", "/") === `${base}/${child}`;
+  }
+  return path === `${root}/${child}`;
+}
 async function stagePDF(rpc, sid, info, file) {
   const tools = Object.values(info?.tools || {}).flat();
   if (info?.terminal_backend !== "local" || !tools.includes("read_file"))
@@ -1887,9 +1896,9 @@ async function stagePDF(rpc, sid, info, file) {
   );
   if (staged?.attached === true && staged.uploaded === true && staged.name === name) {
     const relative = `attachments/${name}`;
-    if (info.cwd && staged.path === `${info.cwd}/.hermes/${relative}`)
+    if (stagedUnder(staged.path, info.cwd, `.hermes/${relative}`))
       return { name: file.name, [file.ext ? "attachment" : "pdf"]: `.hermes/${relative}` };
-    if (info.profile_id && staged.path === `${info.profile_id}/${relative}` && tools.includes("terminal"))
+    if (stagedUnder(staged.path, info.profile_id, relative) && tools.includes("terminal"))
       return { name: file.name, [file.ext ? "attachment" : "pdf"]: `$HERMES_HOME/${relative}` };
   }
   throw Error("Could not verify a usable PDF location. No prompt was submitted.");
@@ -2912,7 +2921,7 @@ function Dashboard({ store, open, close }) {
       /* @__PURE__ */ jsx3("button", { "aria-pressed": !cal, onClick: () => toggle(false), children: "List" }),
       /* @__PURE__ */ jsx3("button", { "aria-pressed": cal, onClick: () => toggle(true), children: "Calendar" })
     ] }),
-    /* @__PURE__ */ jsx3("small", { children: "Desktop schedules need Hermes open and your Mac awake. Independent copies appear under Background. Run now starts the full workflow, not a research-only slot." }),
+    /* @__PURE__ */ jsx3("small", { children: "Desktop schedules need Hermes open and your computer awake. Independent copies appear under Background. Run now starts the full workflow, not a research-only slot." }),
     cal ? /* @__PURE__ */ jsx3(Calendar, { flows, now }) : flows.length ? flows.map((f) => /* @__PURE__ */ jsx3(Entry, { ...{ f, store, open, now } }, f.id)) : /* @__PURE__ */ jsx3("div", { className: "hint", children: "Choose Schedule on a Trigger card to get started." })
   ] });
 }
@@ -8639,7 +8648,7 @@ function Workspace({ store }) {
                 " ",
                 f.nodes.some((n2) => n2.tools) && "Tools are enabled. This can perform real actions, including publishing. "
               ] }),
-              "Runs without another start prompt while this Mac is awake and Hermes Desktop is open."
+              "Runs without another start prompt while this computer is awake and Hermes Desktop is open."
             ] })
           ] }),
           /* @__PURE__ */ jsxs12("div", { className: "wf-row", children: [

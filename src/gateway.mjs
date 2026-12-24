@@ -246,10 +246,22 @@ function prepareFiles(attachments = [], allowTools) {
   return files;
 }
 
+// Compare only a verified child of the gateway's declared root. Windows
+// gateways can return either separator; never collapse traversal or map drives.
+function stagedUnder(path, root, child) {
+  if (typeof path !== "string" || typeof root !== "string" || !root) return false;
+  if (/^[A-Za-z]:[\\/]/.test(root)) {
+    if (/[\x00-\x1f:]/.test(root.slice(2)) || /(?:^|[\\/])\.{1,2}(?:[\\/]|$)/.test(root)) return false;
+    const base = root.replaceAll("\\", "/").replace(/\/$/, "");
+    return path.replaceAll("\\", "/") === `${base}/${child}`;
+  }
+  return path === `${root}/${child}`;
+}
+
 // Canonical prompt.attachments accepts media, not PDF. file.attach returns
 // an @file: token, but expanding a binary reference adds the absolute host
 // path to the model prompt. Pass a verified logical location to file tools instead.
-async function stagePDF(rpc, sid, info, file) {
+export async function stagePDF(rpc, sid, info, file) {
   const tools = Object.values(info?.tools || {}).flat();
   if (info?.terminal_backend !== "local" || !tools.includes("read_file"))
     throw Error("PDFs require local file tools. Use text or images instead.");
@@ -259,11 +271,10 @@ async function stagePDF(rpc, sid, info, file) {
   );
   if (staged?.attached === true && staged.uploaded === true && staged.name === name) {
     const relative = `attachments/${name}`;
-    if (info.cwd && staged.path === `${info.cwd}/.hermes/${relative}`)
+    if (stagedUnder(staged.path, info.cwd, `.hermes/${relative}`))
       return { name: file.name, [file.ext ? "attachment" : "pdf"]: `.hermes/${relative}` };
     if (
-      info.profile_id &&
-      staged.path === `${info.profile_id}/${relative}` &&
+      stagedUnder(staged.path, info.profile_id, relative) &&
       tools.includes("terminal")
     )
       return { name: file.name, [file.ext ? "attachment" : "pdf"]: `$HERMES_HOME/${relative}` };
