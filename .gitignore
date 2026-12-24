@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+*.log
+*.sqlite*
+*.db
+coverage/
+*credentials*
+*token.json
+*.pem
+*.key
+*secret*.json
+DeskCalendar

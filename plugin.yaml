@@ -1,0 +1,5 @@
+name: workflows
+version: "5.8.2"
+description: "Visual workflow builder for Hermes Desktop with local agent selection, scheduling and human approval."
+author: luqmanhakimmohdzolkipli
+requires_hermes: ">=1.0.8"
